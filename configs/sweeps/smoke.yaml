@@ -1,0 +1,14 @@
+# CPU smoke test of the whole sweep -> eval -> aggregate pipeline on synthetic data.
+name: smoke
+seeds: [0, 1]
+# Note: the synthetic env draws a new observation every step, so eval replans every step.
+base: [data=synthetic, model=tiny, train.steps=1200, train.batch_size=64, train.num_workers=0, train.ema_decay=0,
+       train.augment_shift=0, train.warmup_steps=50, train.val_every=600, train.ckpt_every=1200, train.log_every=200,
+       train.lr=1e-3]
+variants:
+  pad_mask: [model.embodiment_strategy=pad_mask]
+  embodiment_token: [model.embodiment_strategy=embodiment_token]
+  per_embodiment_io: [model.embodiment_strategy=per_embodiment_io]
+eval:
+  embodiments: [synth_2d, synth_14d]
+  overrides: [n_episodes=10, n_action_steps=1, image_size=32, save_videos=0]

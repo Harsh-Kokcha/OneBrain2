@@ -1,0 +1,14 @@
+# Q: Does world-model action selection improve a trained policy? (eval-only sweep)
+# Uses the main checkpoint of each seed; compares on identical episode seeds (paired).
+#   python scripts/aggregate_results.py results/wm_selection --paired-baseline policy_only
+name: wm_selection
+seeds: [0, 1, 2]
+checkpoint: runs/cross_embodiment/embodiment_token/seed{seed}/final.pt
+variants:
+  policy_only: [selection.enabled=false]
+  wm_best_of_4:  [selection.enabled=true, selection.num_candidates=4,  selection.world_model=runs/wm__dino_g4/seed0/world_model.pt]
+  wm_best_of_16: [selection.enabled=true, selection.num_candidates=16, selection.world_model=runs/wm__dino_g4/seed0/world_model.pt]
+  wm_best_of_64: [selection.enabled=true, selection.num_candidates=64, selection.world_model=runs/wm__dino_g4/seed0/world_model.pt]
+eval:
+  embodiments: [pusht, aloha_insertion]
+  overrides: [n_episodes=50]

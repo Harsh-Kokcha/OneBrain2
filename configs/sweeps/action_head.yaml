@@ -1,0 +1,11 @@
+# Q: Continuous flow matching vs discrete action tokens vs deterministic regression.
+name: action_head
+seeds: [0, 1, 2]
+base: [data=pusht_aloha, model=smolvlm_flow]
+variants:
+  flow: [model.head.type=flow]
+  discrete_256: [model.head.type=discrete, +model.head.n_bins=256]
+  regression_l1: [model.head.type=regression]
+eval:
+  embodiments: [pusht, aloha_insertion]
+  overrides: [n_episodes=50]

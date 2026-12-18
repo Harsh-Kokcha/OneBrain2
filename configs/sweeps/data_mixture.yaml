@@ -1,0 +1,19 @@
+# Q: Does training on both robots help (positive transfer) or hurt (interference)?
+# Specialists are compared to the generalist at the same number of samples *per robot*.
+name: data_mixture
+seeds: [0, 1, 2]
+base: [model=smolvlm_flow]
+variants:
+  specialist_pusht:
+    train: [data=pusht, train.steps=15000]
+    embodiments: [pusht]
+  specialist_aloha:
+    train: [data=aloha_insertion, train.steps=15000]
+    embodiments: [aloha_insertion]
+  mix_50_50:
+    train: [data=pusht_aloha, "data.weights=[0.5,0.5]", train.steps=30000]
+  mix_25_75:
+    train: [data=pusht_aloha, "data.weights=[0.25,0.75]", train.steps=30000]
+eval:
+  embodiments: [pusht, aloha_insertion]
+  overrides: [n_episodes=50]

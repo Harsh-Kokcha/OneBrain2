@@ -1,0 +1,12 @@
+# Q: Frozen VLM vs LoRA vs full fine-tuning: what does each buy, at what cost?
+name: finetune_mode
+seeds: [0, 1, 2]
+base: [data=pusht_aloha, model=smolvlm_flow]
+variants:
+  frozen: [model.backbone.finetune=frozen]
+  lora_r16: [model.backbone.finetune=lora, model.backbone.lora_r=16]
+  lora_r64: [model.backbone.finetune=lora, model.backbone.lora_r=64, model.backbone.lora_alpha=128]
+  full: [model.backbone.finetune=full, train.batch_size=16, train.grad_accum=2]
+eval:
+  embodiments: [pusht, aloha_insertion]
+  overrides: [n_episodes=50]

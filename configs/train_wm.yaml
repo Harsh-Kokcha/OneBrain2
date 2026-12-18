@@ -1,0 +1,42 @@
+# Train the latent world model on cached encoder latents.
+#   python scripts/cache_latents.py --embodiment pusht
+#   python scripts/cache_latents.py --embodiment aloha_insertion
+#   python scripts/train_world_model.py
+run_name: wm__${encoder_tag}
+encoder_tag: dino_g4
+caches:
+  - cache/pusht_${encoder_tag}.pt
+  - cache/aloha_insertion_${encoder_tag}.pt
+seed: 0
+output_root: runs
+val_fraction: 0.1
+split_seed: 0            # same episode split as the policy
+
+model:
+  chunk_size: 8          # = policy eval n_action_steps: predict the state after the executed actions
+  horizon: 3             # rollout steps in the training loss
+  d_model: 256
+  n_layers: 6
+  n_heads: 8
+  dropout: 0.1
+
+train:
+  steps: 20000
+  batch_size: 128
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 500
+  grad_clip: 1.0
+  num_workers: 2
+  log_every: 100
+  val_every: 1000
+
+wandb:
+  enabled: false
+  project: onebrain
+
+hydra:
+  run:
+    dir: ${output_root}/${run_name}/seed${seed}/hydra
+  job:
+    chdir: false

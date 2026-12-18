@@ -1,0 +1,26 @@
+# Closed-loop evaluation in simulation.
+#   python scripts/evaluate.py checkpoint=runs/<run>/seed0/final.pt embodiment=pusht
+#   python scripts/evaluate.py checkpoint=... embodiment=pusht selection.enabled=true \
+#       selection.world_model=runs/wm__dino_g4/seed0/world_model.pt selection.num_candidates=16
+checkpoint: ???
+embodiment: pusht
+n_episodes: 50
+n_action_steps: 8        # execute this many actions of each predicted chunk, then replan
+image_size: 224          # must match data.image_size used in training
+flow_steps: null         # override number of flow-matching integration steps
+seed: 1000               # episode i uses env seed `seed + i` -> identical start states across models
+save_videos: 3
+output: null             # defaults to <checkpoint dir>/eval_<embodiment>[_wmN].json
+device: auto
+
+selection:
+  enabled: false
+  world_model: null
+  num_candidates: 16
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

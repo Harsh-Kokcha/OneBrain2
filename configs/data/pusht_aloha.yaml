@@ -1,0 +1,11 @@
+# Generalist: one model, two robots with different action dimensionality (2-D vs 14-D).
+name: pusht+aloha_insertion
+source: lerobot
+embodiments: [pusht, aloha_insertion]
+weights: [0.5, 0.5]       # sampling probability per dataset (data-mixture ablation knob)
+image_size: 224
+chunk_size: ${model.chunk_size}
+val_fraction: 0.1
+split_seed: 0
+max_episodes: null
+use_dataset_task: false

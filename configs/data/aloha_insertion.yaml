@@ -1,0 +1,11 @@
+# Specialist baseline: ALOHA insertion only.
+name: aloha_insertion
+source: lerobot
+embodiments: [aloha_insertion]
+weights: [1.0]
+image_size: 224
+chunk_size: ${model.chunk_size}
+val_fraction: 0.1
+split_seed: 0
+max_episodes: null
+use_dataset_task: false

@@ -1,0 +1,19 @@
+# Tiny model for CPU smoke tests.
+name: tiny
+d_model: 64
+chunk_size: 8
+use_state: true
+embodiment_strategy: embodiment_token
+
+backbone:
+  type: scratch_cnn
+  d_model: 64
+  grid: 2
+
+head:
+  type: flow
+  n_layers: 2
+  n_heads: 4
+  dropout: 0.0
+  num_steps: 5
+  time_sampling: beta

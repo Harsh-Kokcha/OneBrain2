@@ -1,0 +1,26 @@
+# Main model: SmolVLM2 backbone (LoRA, first 16 LM layers) + flow-matching action expert.
+name: smolvlm_flow
+d_model: 512
+chunk_size: 16
+use_state: true
+embodiment_strategy: embodiment_token   # pad_mask | embodiment_token | per_embodiment_io
+
+backbone:
+  type: smolvlm
+  model_name: HuggingFaceTB/SmolVLM2-256M-Video-Instruct
+  finetune: lora          # frozen | lora | full
+  num_layers: 16
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  train_vision: false
+  image_longest_edge: 512
+  dtype: bfloat16
+
+head:
+  type: flow              # flow | discrete | regression
+  n_layers: 6
+  n_heads: 8
+  dropout: 0.1
+  num_steps: 10
+  time_sampling: beta

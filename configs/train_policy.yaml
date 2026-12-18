@@ -1,0 +1,41 @@
+# Train a OneBrain policy.
+#   python scripts/train_policy.py                                   # defaults below
+#   python scripts/train_policy.py model.embodiment_strategy=pad_mask seed=1
+#   python scripts/train_policy.py data=synthetic model=tiny train.steps=50   # CPU smoke test
+defaults:
+  - data: pusht_aloha
+  - model: smolvlm_flow
+  - _self_
+
+run_name: ${model.name}__${data.name}
+seed: 0
+output_root: runs
+deterministic: false
+
+train:
+  steps: 30000
+  batch_size: 32
+  grad_accum: 1
+  lr: 1.0e-4            # action head, adapters, projections
+  backbone_lr: 2.0e-5   # LoRA / full fine-tuning of the VLM
+  weight_decay: 1.0e-4
+  warmup_steps: 1000
+  grad_clip: 1.0
+  ema_decay: 0.999      # 0 disables EMA
+  amp: true             # bf16 autocast on CUDA
+  num_workers: 4
+  augment_shift: 8      # random-shift augmentation in pixels (0 = off)
+  log_every: 50
+  val_every: 2000
+  val_batches: 20
+  ckpt_every: 10000
+
+wandb:
+  enabled: false
+  project: onebrain
+
+hydra:
+  run:
+    dir: ${output_root}/${run_name}/seed${seed}/hydra
+  job:
+    chdir: false

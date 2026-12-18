@@ -1,0 +1,12 @@
+# Q: How long should predicted action chunks be? (execute half of each chunk, then replan)
+name: chunk_size
+seeds: [0, 1, 2]
+base: [data=pusht_aloha, model=smolvlm_flow]
+variants:
+  chunk4:  {train: [model.chunk_size=4],  eval: [n_action_steps=2]}
+  chunk8:  {train: [model.chunk_size=8],  eval: [n_action_steps=4]}
+  chunk16: {train: [model.chunk_size=16], eval: [n_action_steps=8]}
+  chunk32: {train: [model.chunk_size=32], eval: [n_action_steps=16]}
+eval:
+  embodiments: [pusht, aloha_insertion]
+  overrides: [n_episodes=50]

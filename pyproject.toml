@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onebrain"
+version = "0.1.0"
+description = "Cross-embodiment Vision-Language-Action policy with a latent world model for action selection"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "torchvision",
+    "transformers>=4.46",
+    "peft>=0.11",
+    "num2words",          # required by the SmolVLM processor
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "einops",
+    "numpy",
+    "pillow",
+    "imageio",
+]
+
+[project.optional-dependencies]
+sim = ["lerobot", "gymnasium", "gym-pusht", "gym-aloha"]
+track = ["wandb"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["onebrain*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

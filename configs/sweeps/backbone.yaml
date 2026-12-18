@@ -1,0 +1,10 @@
+# Q: Does a pretrained VLM help at all versus a CNN trained from scratch?
+name: backbone
+seeds: [0, 1, 2]
+base: [data=pusht_aloha]
+variants:
+  smolvlm_lora: [model=smolvlm_flow]
+  scratch_cnn: [model=scratch_flow]
+eval:
+  embodiments: [pusht, aloha_insertion]
+  overrides: [n_episodes=50]

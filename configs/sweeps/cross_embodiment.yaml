@@ -1,0 +1,11 @@
+# Q: How should one network handle robots with 2-D vs 14-D action spaces?
+name: cross_embodiment
+seeds: [0, 1, 2]
+base: [data=pusht_aloha, model=smolvlm_flow]
+variants:
+  pad_mask: [model.embodiment_strategy=pad_mask]
+  embodiment_token: [model.embodiment_strategy=embodiment_token]
+  per_embodiment_io: [model.embodiment_strategy=per_embodiment_io]
+eval:
+  embodiments: [pusht, aloha_insertion]
+  overrides: [n_episodes=50]

@@ -1,0 +1,11 @@
+# Toy data for CPU smoke tests: two fake robots (2-D and 14-D), no downloads.
+name: synthetic
+source: synthetic
+embodiments: [synth_2d, synth_14d]
+weights: [0.5, 0.5]
+image_size: 32
+chunk_size: ${model.chunk_size}
+val_fraction: 0.0
+split_seed: 0
+max_episodes: null
+use_dataset_task: false
